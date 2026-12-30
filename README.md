@@ -14,19 +14,19 @@ The [OpenMarket, Alertsify and GoCharting review](docs/platform-feature-review.m
 
 **If macOS says “Pine Desk is damaged”:** unsigned previews can be blocked after download even when their DMG/ZIP passes integrity checks. Follow the [checksum verification and app-specific quarantine steps](docs/releases.md#opening-an-unsigned-preview-on-macos). Signed/notarized distribution still requires the manual release workflow and Apple credentials.
 
-**Download fix:** Use a **0.8.1 or newer** [unsigned preview](https://github.com/ar4ft/pine-desk/releases). The older `v0.8.0-unsigned.17` Intel DMG is corrupted. New builds verify DMG mounting, ZIP extraction, native CPU architecture and the packaged app on both Apple Silicon and Intel before publication.
+**Download fix:** Use a **0.8.1 or newer** [unsigned preview](https://github.com/arafkt/pine-desk/releases). The older `v0.8.0-unsigned.17` Intel DMG is corrupted. New builds verify DMG mounting, ZIP extraction, native CPU architecture and the packaged app on both Apple Silicon and Intel before publication.
 
 Install Node.js **22.16+** (Node 24 recommended), then:
 
 ```sh
-git clone https://github.com/ar4ft/pine-desk.git
+git clone https://github.com/arafkt/pine-desk.git
 cd pine-desk
 npm ci
 npm run build
 npm start
 ```
 
-For development: `npm run dev`. For a local Apple Silicon and Intel DMG/ZIP build: `npm run dist:mac`. After a successful push to `main`, GitHub Actions automatically publishes an **unsigned prerelease** with Apple Silicon and Intel DMG/ZIP files and SHA-256 checksums on the [Releases page](https://github.com/ar4ft/pine-desk/releases). Preview tags are `vX.Y.Z-unsigned.<build-number>`. Pull requests run checks and produce Actions artifacts without publishing a release. Artifacts named `pine-desk-mac-unsigned-arm64` and `pine-desk-mac-unsigned-x64` also remain available from each Actions run. These packages are unsigned and unnotarized, with automatic updates disabled. Only the manually started Signed Mac release Action signs, notarizes and publishes both architectures once Apple credentials are configured; tag pushes do not start it. Development packaging explicitly disables signing and notarization. Signed releases support automatic updates through GitHub, with a restart prompt. No live trading or brokerage access is implemented.
+For development: `npm run dev`. For a local Apple Silicon and Intel DMG/ZIP build: `npm run dist:mac`. After a successful push to `main`, GitHub Actions automatically publishes an **unsigned prerelease** with Apple Silicon and Intel DMG/ZIP files and SHA-256 checksums on the [Releases page](https://github.com/arafkt/pine-desk/releases). Preview tags are `vX.Y.Z-unsigned.<build-number>`. Pull requests run checks and produce Actions artifacts without publishing a release. Artifacts named `pine-desk-mac-unsigned-arm64` and `pine-desk-mac-unsigned-x64` also remain available from each Actions run. These packages are unsigned and unnotarized, with automatic updates disabled. Only the manually started Signed Mac release Action signs, notarizes and publishes both architectures once Apple credentials are configured; tag pushes do not start it. Development packaging explicitly disables signing and notarization. Signed releases support automatic updates through GitHub, with a restart prompt. No live trading or brokerage access is implemented.
 
 ## What's implemented
 

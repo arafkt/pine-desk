@@ -21,7 +21,7 @@ Do not run the command against all of Applications or Downloads.
 Automatic previews are unsigned. Signed, notarized releases are separate.
 
 Checksums and downloads:
-https://github.com/ar4ft/pine-desk/releases
+https://github.com/arafkt/pine-desk/releases
 
 More help:
-https://github.com/ar4ft/pine-desk/blob/main/docs/releases.md#opening-an-unsigned-preview-on-macos
+https://github.com/arafkt/pine-desk/blob/main/docs/releases.md#opening-an-unsigned-preview-on-macos
