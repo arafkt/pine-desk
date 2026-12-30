@@ -19,7 +19,7 @@ const {
 const marker = JSON.stringify({
   channel: "stable",
   provider: "github",
-  owner: "ar4ft",
+  owner: "arafkt",
   repo: "pine-desk",
 });
 function harness(overrides = {}) {
@@ -85,6 +85,9 @@ test("updates are disabled outside marked packaged stable Mac releases", async (
       },
     },
     { readFile: () => JSON.stringify({ channel: "beta" }) },
+    {
+      readFile: () => JSON.stringify({ ...JSON.parse(marker), owner: "ar4ft" }),
+    },
   ]) {
     const h = harness(overrides);
     assert.equal(h.controller.enabled, false);
@@ -235,7 +238,7 @@ const previewEnv = {
   GITHUB_RUN_NUMBER: "42",
   GITHUB_RUN_ID: "123456",
   GITHUB_SHA: "a".repeat(40),
-  GITHUB_REPOSITORY: "ar4ft/pine-desk",
+  GITHUB_REPOSITORY: "arafkt/pine-desk",
 };
 async function previewFixture() {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "pine-desk-unsigned-"));
@@ -460,7 +463,7 @@ test("unsigned release finds drafts excluded by the tag API, retries failed uplo
         prerelease: true,
         assets: [],
         html_url:
-          "https://github.com/ar4ft/pine-desk/releases/tag/v0.8.0-unsigned.42",
+          "https://github.com/arafkt/pine-desk/releases/tag/v0.8.0-unsigned.42",
       };
     } else if (args[1] === "upload") {
       if (failUpload) throw Error("upload failed");

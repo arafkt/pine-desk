@@ -10,7 +10,7 @@ Every successful push to `main` runs **Verify, package and publish previews**. A
 - `Pine-Desk-X.Y.Z-unsigned-x64.dmg` and `.zip` for Intel.
 - `SHA256SUMS.txt` with checksums for those four files.
 
-Download them from the [Releases page](https://github.com/ar4ft/pine-desk/releases). Each preview tag is `vX.Y.Z-unsigned.<GitHub-run-number>` and points to the exact tested commit. Release notes link the producing Actions run. Preview tags are separate from stable `vX.Y.Z` tags, and previews are explicitly excluded from GitHub's latest stable release. They contain no update manifest; unsigned builds do not check for automatic updates.
+Download them from the [Releases page](https://github.com/arafkt/pine-desk/releases). Each preview tag is `vX.Y.Z-unsigned.<GitHub-run-number>` and points to the exact tested commit. Release notes link the producing Actions run. Preview tags are separate from stable `vX.Y.Z` tags, and previews are explicitly excluded from GitHub's latest stable release. They contain no update manifest; unsigned builds do not check for automatic updates.
 
 Each Mac runner is restricted to its own architecture (`PINE_DESK_BUILD_ARCH=arm64` or `x64`). Before upload, CI verifies the DMG with `hdiutil`, mounts it read-only, copies its app out, validates the actual Mach-O architecture of the app and bundled native binaries, and runs the full desktop smoke test against the copied app. It also checks the ZIP with `unzip`, extracts it, verifies its binaries and runs the packaged smoke test again. Reports are available as `pine-desk-mac-verification-arm64` and `pine-desk-mac-verification-x64`.
 
@@ -63,7 +63,7 @@ New package checks record `codesign` and Gatekeeper diagnostics, apply a quarant
 1. Join the [Apple Developer Program](https://developer.apple.com/programs/) and choose the team that will own Pine Desk. Keep the app ID `dev.pinedesk.app` stable after the first release.
 2. Create a **Developer ID Application** certificate in Apple's Certificates, Identifiers & Profiles. In Keychain Access on your Mac, export the certificate **with its private key** as a password-protected `.p12`. This is for distribution outside the Mac App Store; Developer ID Installer is not needed for DMG/ZIP distribution. Future releases must use the same signing identity/team. Renew the certificate under that team before expiry.
 3. Create a team [App Store Connect API key](https://developer.apple.com/documentation/appstoreconnectapi/creating-api-keys-for-app-store-connect-api) authorized for notarization. Download its `.p8` private key, and retain its Key ID and Issuer ID. Consult Apple's [notarization guidance](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution) for current account permissions and agreements.
-4. In [repository settings](https://github.com/ar4ft/pine-desk/settings/environments), create/configure the **release** environment. Add the following environment secrets (repository secrets also work):
+4. In [repository settings](https://github.com/arafkt/pine-desk/settings/environments), create/configure the **release** environment. Add the following environment secrets (repository secrets also work):
 
 | Secret | Value |
 | --- | --- |
@@ -114,7 +114,7 @@ Signing entitlements allow V8 JIT and executable memory used by Electron. They d
 
 ## User update behavior
 
-Only signed release builds include `release-channel.json` and GitHub update configuration. The app checks the public `ar4ft/pine-desk` stable release feed about 20 seconds after launch and every six hours. **Help → Check for Updates…** checks immediately. Prereleases and downgrades are excluded. Update errors leave the installed app usable; manual checks show a status/error dialog.
+Only signed release builds include `release-channel.json` and GitHub update configuration. The app checks the public `arafkt/pine-desk` stable release feed about 20 seconds after launch and every six hours. **Help → Check for Updates…** checks immediately. Prereleases and downgrades are excluded. Update errors leave the installed app usable; manual checks show a status/error dialog.
 
 Updates download automatically. Once ready, the user chooses **Restart and install** or **Later**; the default is Later. Save unsaved work before restarting. Closing the app does not silently install a downloaded update. Help → Check for Updates can reopen the installation prompt during that session. Saved scripts, editor storage, datasets and runs remain in the existing user data directory.
 

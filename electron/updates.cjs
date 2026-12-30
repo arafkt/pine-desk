@@ -21,7 +21,7 @@ function createUpdates({
       platform === "darwin" &&
       channel.channel === "stable" &&
       channel.provider === "github" &&
-      channel.owner === "ar4ft" &&
+      channel.owner === "arafkt" &&
       channel.repo === "pine-desk";
   } catch {}
   const show = (options) => {
